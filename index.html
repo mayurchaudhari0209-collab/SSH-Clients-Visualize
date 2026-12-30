@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four ways into Mayur Shop: SSH to EC2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><h1>Four ways into Mayur Shop</h1><span>#Buildwithvinit</span><button id="theme">Light / dark</button></header>
+<p class="intro">Ravi rents Mayur Shop (an EC2 server). From home, he opens its staff entrance (port 22) with his shop key (.pem) using SSH, the secure key-door.</p>
+<div class="layout"><aside><nav id="steps" aria-label="Steps"></nav></aside>
+<main><div class="bar"><button id="prev">Previous</button><button id="next">Next</button><button id="play">Auto-play</button><button id="reset">Reset</button></div>
+<ul class="legend"><li>🔑 Authentication</li><li>✉ SSH request</li><li>✔ Connected</li><li>✖ Blocked</li><li>🔒 Security filtering</li><li>🔍 Troubleshooting</li></ul>
+<div class="stage" tabindex="0" aria-label="Diagram, scroll sideways on small screens">
+<svg id="map" viewBox="0 0 1100 620" role="img" aria-labelledby="st sd"><title id="st">SSH from Ravi’s computer to Mayur Shop on EC2</title><desc id="sd">The diagram grows with each step. The caption below explains it.</desc>
+<g class="s" data-s="1"><rect class="aws" x="660" y="70" width="420" height="390" rx="16"/><text class="t" x="870" y="100">AWS Cloud</text></g>
+<g class="s" data-s="1"><rect class="box ec2" x="810" y="190" width="250" height="190" rx="10"/><text class="t" x="935.0" y="218">Mayur Shop (EC2)</text><text class="u" x="935.0" y="240">Amazon Linux, running</text></g>
+<g class="s" data-s="1"><text class="u" x="935" y="270">Shop address: PUBLIC-IP</text><text class="u" x="935" y="300">Manager: ec2-user</text><rect class="door" x="810" y="315" width="100" height="36" rx="6"/><text class="u" x="860" y="338">Port 22</text></g>
+<g class="s" data-s="1"><rect class="box home" x="30" y="210" width="180" height="130" rx="10"/><text class="t" x="120.0" y="238">Ravi’s computer</text><text class="u" x="120.0" y="260">at home</text></g>
+<g class="s" data-s="1"><rect class="box key" x="30" y="440" width="180" height="70" rx="10"/><text class="t" x="120.0" y="468">🔑 key.pem</text><text class="u" x="120.0" y="490">the shop key</text></g>
+<path id="h2" class="s wire" data-s="2" d="M210 275 C240 275 230 125 270 125"/>
+<g class="s" data-s="2"><rect class="box client" x="270" y="90" width="180" height="68" rx="10"/><text class="t" x="360.0" y="118">CMD</text><text class="u" x="360.0" y="140">ssh -i key.pem</text></g>
+<path id="p2" class="s wire" data-s="2" d="M450 125 C600 125 660 333 810 333"/>
+<g class="m req" data-m="2"><circle r="15"/><text y="6">✉</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></g>
+<g class="m auth" data-m="2"><circle r="15"/><text y="6">🔑</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#h2"/></animateMotion></g>
+<g class="m ok" data-m="2"><circle r="15"/><text y="6">✔</text><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></g>
+<path id="h3" class="s wire" data-s="3" d="M210 275 C240 275 230 215 270 215"/>
+<g class="s" data-s="3"><rect class="box client" x="270" y="180" width="180" height="68" rx="10"/><text class="t" x="360.0" y="208">Git Bash</text><text class="u" x="360.0" y="230">chmod 400, ssh</text></g>
+<path id="p3" class="s wire" data-s="3" d="M450 215 C600 215 660 333 810 333"/>
+<g class="m req" data-m="3"><circle r="15"/><text y="6">✉</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></g>
+<g class="m auth" data-m="3"><circle r="15"/><text y="6">🔑</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#h3"/></animateMotion></g>
+<g class="m ok" data-m="3"><circle r="15"/><text y="6">✔</text><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></g>
+<path id="h4" class="s wire" data-s="4" d="M210 275 C240 275 230 305 270 305"/>
+<g class="s" data-s="4"><rect class="box client" x="270" y="270" width="180" height="68" rx="10"/><text class="t" x="360.0" y="298">MobaXterm</text><text class="u" x="360.0" y="320">SSH session</text></g>
+<path id="p4" class="s wire" data-s="4" d="M450 305 C600 305 660 333 810 333"/>
+<g class="m req" data-m="4"><circle r="15"/><text y="6">✉</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></g>
+<g class="m auth" data-m="4"><circle r="15"/><text y="6">🔑</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#h4"/></animateMotion></g>
+<g class="m ok" data-m="4"><circle r="15"/><text y="6">✔</text><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></g>
+<path id="h5" class="s wire" data-s="5" d="M210 275 C240 275 230 395 270 395"/>
+<g class="s" data-s="5"><rect class="box client" x="270" y="360" width="180" height="68" rx="10"/><text class="t" x="360.0" y="388">PuTTY</text><text class="u" x="360.0" y="410">uses key.ppk</text></g>
+<path id="p5" class="s wire" data-s="5" d="M450 395 C600 395 660 333 810 333"/>
+<g class="m req" data-m="5"><circle r="15"/><text y="6">✉</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></g>
+<g class="m auth" data-m="5"><circle r="15"/><text y="6">🔑</text><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#h5"/></animateMotion></g>
+<g class="m ok" data-m="5"><circle r="15"/><text y="6">✔</text><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></g>
+<g class="s" data-s="5"><rect class="box key" x="270" y="460" width="180" height="70" rx="10"/><text class="t" x="360.0" y="488">PuTTYgen</text><text class="u" x="360.0" y="510">.pem → .ppk</text></g>
+<path id="conv" class="s wire" data-s="5" d="M210 475 L270 495"/>
+<g class="m auth" data-m="5"><circle r="15"/><text y="6">🔑</text><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#conv"/></animateMotion></g>
+<g class="s" data-s="1"><ellipse class="net" cx="560" cy="55" rx="85" ry="34"/><text class="t" x="560" y="62">Internet</text></g>
+<g class="s" data-s="6"><rect class="box sg" x="680" y="200" width="110" height="180" rx="10"/><text class="t" x="735.0" y="228">Security</text><text class="u" x="735.0" y="250">Group</text></g>
+<g class="s" data-s="6"><text class="u" x="735" y="285">TCP 22</text><text class="u" x="735" y="310">My IP only</text><text class="bad" x="580" y="515">New IP: blocked</text></g>
+<path id="deny" class="s wire" data-s="6" d="M520 500 C620 500 610 370 680 360"/>
+<g class="m no" data-m="6"><circle r="15"/><text y="6">✖</text><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#deny"/></animateMotion></g>
+<path id="guard" class="s wire" data-s="6" d="M735 180 L735 130 L850 130 L850 190"/>
+<g class="m lock" data-m="6"><circle r="15"/><text y="6">🔒</text><animateMotion dur="5s" begin="0s" repeatCount="indefinite"><mpath href="#guard"/></animateMotion></g>
+<g class="s" data-s="7"><rect class="box err" x="30" y="542" width="196" height="66" rx="10"/><text class="t" x="128.0" y="570">Timeout</text><text class="u" x="128.0" y="592">Check My IP rule</text></g>
+<g class="s" data-s="7"><rect class="box err" x="240" y="542" width="196" height="66" rx="10"/><text class="t" x="338.0" y="570">Permission denied</text><text class="u" x="338.0" y="592">Check key and user</text></g>
+<g class="s" data-s="7"><rect class="box err" x="450" y="542" width="196" height="66" rx="10"/><text class="t" x="548.0" y="570">Open key file</text><text class="u" x="548.0" y="592">Restrict access</text></g>
+<g class="s" data-s="7"><rect class="box err" x="660" y="542" width="196" height="66" rx="10"/><text class="t" x="758.0" y="570">Wrong username</text><text class="u" x="758.0" y="592">Use ec2-user</text></g>
+<g class="s" data-s="7"><rect class="box err" x="870" y="542" width="196" height="66" rx="10"/><text class="t" x="968.0" y="570">Wrong key</text><text class="u" x="968.0" y="592">Use launch key</text></g>
+<path id="look" class="s wire" data-s="7" d="M80 532 L1020 532"/>
+<g class="m find" data-m="7"><circle r="15"/><text y="6">🔍</text><animateMotion dur="6s" begin="0s" repeatCount="indefinite"><mpath href="#look"/></animateMotion></g>
+<g class="s" data-s="8"><text class="flow" x="550" y="20">Home computer → SSH client → Internet → Port 22 check → EC2 terminal</text></g>
+<path id="all" class="s wire" data-s="8" d="M120 210 C200 40 400 55 560 55 C700 55 720 250 735 333 L935 333"/>
+<g class="m req" data-m="8"><circle r="15"/><text y="6">✉</text><animateMotion dur="7s" begin="0s" repeatCount="indefinite"><mpath href="#all"/></animateMotion></g>
+<g class="m ok" data-m="8"><circle r="15"/><text y="6">✔</text><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#all"/></animateMotion></g>
+</svg></div>
+<section id="caption" aria-live="polite"></section>
+<h2>Four terminals, one shop</h2>
+<p>Practice views only; nothing connects to a server. Press Replay to watch a login again.</p>
+<div id="terms"></div></main></div>
+<script src="js/terminals.js"></script>
+<script src="js/app.js"></script></body></html>
